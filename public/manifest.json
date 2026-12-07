@@ -1,0 +1,15 @@
+{
+  "name": "NextGen | Crypto Asset Management",
+  "short_name": "NextGen",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06020e",
+  "theme_color": "#7e22ce",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
