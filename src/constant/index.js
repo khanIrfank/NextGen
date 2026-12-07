@@ -182,6 +182,9 @@ import {
   Ticket,
   TrendingDown,
   Layers,
+  Award,
+  Coins,
+  Network,
 } from "lucide-react";
 
 export const income = [
@@ -280,40 +283,40 @@ export const userMenus = [
   //   ],
   // },
   {
-    name: "Refer & Earn",
+    name: "My Network",
     to: "/user/refferral-tree",
-    icon: TreePalm,
+    icon: Users,
     submenu: [
       {
         name: "Referral Tree",
         to: "/user/refferral-tree",
-        icon: Blocks,
+        icon: Network,
         submenu: [],
       },
       {
         name: "Team Members",
         to: "/user/refferalteam-members",
-        icon: List,
+        icon: Users,
         submenu: [],
       },
       {
         name: "Referral History",
         to: "/user/direct-members",
-        icon: List,
+        icon: ListChecks,
         submenu: [],
       },
     ],
   },
   {
-    name: "Returns",
+    name: "Earnings",
     to: "/user/income",
-    icon: HandCoins,
+    icon: Coins,
     submenu: income,
   },
-    {
-    name: "RankDashboard",
+  {
+    name: "Rank & Tiers",
     to: "/user/rank-dashboard",
-    icon: HandCoins,
+    icon: Award,
     submenu: [],
   },
   // {
@@ -352,36 +355,28 @@ export const userMenus = [
 //   },
 
   {
-  
-    name: "Withdrawals",
+    name: "Payouts",
     to: "/user/withdrawal",
-    icon: Layers,
-    submenu: []
-      
+    icon: Wallet,
+    submenu: [],
   },
 
   {
-    name: "Activity",
+    name: "Rewards",
     to: "/user/rewards",
     icon: Trophy,
     submenu: [],
   },
 
-  // {
-  //   name: "Trading Chart",
-  //   to: "/user/trading",
-  //   icon: TrendingDown,
-  //   submenu: [],
-  // },
   {
-    name: "Staking",
+    name: "Plans & Staking",
     to: "/user/topup",
-    icon: ArrowUp,
+    icon: Layers,
     submenu: [],
   },
 
   {
-    name: "Alerts",
+    name: "Notifications",
     to: "/user/notifications",
     icon: Bell,
     submenu: [],

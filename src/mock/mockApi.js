@@ -310,13 +310,118 @@ const MOCK_WITHDRAWALS = [
 ];
 
 const MOCK_TRANSACTIONS = [
-  { id: 301, user_id: 1, username: "NG1001", type: "roi", amount: 37.5, status: "settled", description: "Daily Quant ROI", created_at: daysAgo(0) },
-  { id: 302, user_id: 1, username: "NG1001", type: "referral", amount: 250.0, status: "settled", description: "Direct Sponsor Bonus (NG1002)", created_at: daysAgo(2) },
-  { id: 303, user_id: 1, username: "NG1001", type: "overriding", amount: 115.0, status: "settled", description: "Level 2 Overriding Income", created_at: daysAgo(4) },
-  { id: 304, user_id: 2, username: "NG1002", type: "deposit", amount: 10000.0, status: "settled", description: "Pro Quant Plan Activation", created_at: daysAgo(6) },
-  { id: 305, user_id: 4, username: "NG1004", type: "reward", amount: 1500.0, status: "settled", description: "Platinum Achiever Milestone", created_at: daysAgo(7) },
-  { id: 306, user_id: 1, username: "NG1001", type: "gto", amount: 180.0, status: "settled", description: "Global Turnover Bonus", created_at: daysAgo(9) },
-  { id: 307, user_id: 1, username: "NG1001", type: "turnover", amount: 95.0, status: "settled", description: "Self Team Turnover", created_at: daysAgo(11) },
+  {
+    id: 301,
+    transaction_id: "TXN-NG-90301",
+    user_id: 1,
+    username: "NG1001",
+    from_username: "NG1001",
+    to_username: "NG1001",
+    type: "roi",
+    source: "Pro Quant Plan",
+    amount: 37.5,
+    percentage: 0.75,
+    level: 1,
+    status: "settled",
+    description: "Daily Quant ROI",
+    created_at: daysAgo(0),
+  },
+  {
+    id: 302,
+    transaction_id: "TXN-NG-90302",
+    user_id: 1,
+    username: "NG1001",
+    from_username: "NG1002",
+    to_username: "NG1001",
+    type: "referral",
+    source: "Direct Sponsor Bonus",
+    amount: 250.0,
+    percentage: 5,
+    level: 1,
+    status: "settled",
+    description: "Direct Sponsor Bonus (NG1002)",
+    created_at: daysAgo(2),
+  },
+  {
+    id: 303,
+    transaction_id: "TXN-NG-90303",
+    user_id: 1,
+    username: "NG1001",
+    from_username: "NG1004",
+    to_username: "NG1001",
+    type: "overriding",
+    source: "Level 2 Overriding",
+    amount: 115.0,
+    percentage: 3,
+    level: 2,
+    status: "settled",
+    description: "Level 2 Overriding Income",
+    created_at: daysAgo(4),
+  },
+  {
+    id: 304,
+    transaction_id: "TXN-NG-90304",
+    user_id: 2,
+    username: "NG1002",
+    from_username: "NG1002",
+    to_username: "NG1001",
+    type: "deposit",
+    source: "Pro Quant Plan",
+    amount: 10000.0,
+    percentage: 0,
+    level: 1,
+    status: "settled",
+    description: "Pro Quant Plan Activation",
+    created_at: daysAgo(6),
+  },
+  {
+    id: 305,
+    transaction_id: "TXN-NG-90305",
+    user_id: 4,
+    username: "NG1004",
+    from_username: "NG1004",
+    to_username: "NG1001",
+    type: "reward",
+    source: "Silver Achiever",
+    amount: 500.0,
+    percentage: 0,
+    level: 1,
+    status: "settled",
+    description: "Silver Achiever Milestone",
+    created_at: daysAgo(7),
+  },
+  {
+    id: 306,
+    transaction_id: "TXN-NG-90306",
+    user_id: 1,
+    username: "NG1001",
+    from_username: "Global Pool",
+    to_username: "NG1001",
+    type: "gto",
+    source: "Global Turnover",
+    amount: 180.0,
+    percentage: 2,
+    level: 1,
+    status: "settled",
+    description: "Global Turnover Bonus",
+    created_at: daysAgo(9),
+  },
+  {
+    id: 307,
+    transaction_id: "TXN-NG-90307",
+    user_id: 1,
+    username: "NG1001",
+    from_username: "Team Pool",
+    to_username: "NG1001",
+    type: "turnover",
+    source: "Self Team Turnover",
+    amount: 95.0,
+    percentage: 1.5,
+    level: 1,
+    status: "settled",
+    description: "Self Team Turnover",
+    created_at: daysAgo(11),
+  },
 ];
 
 const MOCK_INVESTMENTS = [
@@ -336,10 +441,10 @@ const MOCK_INVESTMENTS = [
 ];
 
 const MOCK_REWARDS = [
-  { id: 1, title: "Bronze Starter", target_business: 2500, reward_amount: 100, status: "claimed", achieved: true },
-  { id: 2, title: "Silver Achiever", target_business: 10000, reward_amount: 500, status: "claimed", achieved: true },
-  { id: 3, title: "Gold Executive", target_business: 25000, reward_amount: 1500, status: "unlocked", achieved: false },
-  { id: 4, title: "Platinum Director", target_business: 100000, reward_amount: 5000, status: "locked", achieved: false },
+  { id: 1, title: "Bronze Starter", target_business: 2500, reward_amount: 100, status: "claimed", achieved: true, is_active: 0, is_completed: 1 },
+  { id: 2, title: "Silver Achiever", target_business: 10000, reward_amount: 500, status: "claimed", achieved: true, is_active: 0, is_completed: 1 },
+  { id: 3, title: "Gold Executive", target_business: 25000, reward_amount: 1500, status: "unlocked", achieved: false, is_active: 1, is_completed: 0 },
+  { id: 4, title: "Platinum Director", target_business: 100000, reward_amount: 5000, status: "locked", achieved: false, is_active: 1, is_completed: 0 },
 ];
 
 const MOCK_RANKS = [
@@ -588,7 +693,7 @@ function getMockResponse(config) {
       success: true,
       alltransaction: MOCK_TRANSACTIONS,
       transactions: MOCK_TRANSACTIONS,
-      transaction: MOCK_TRANSACTIONS[0],
+      transaction: MOCK_TRANSACTIONS,
       data: MOCK_TRANSACTIONS,
       user: MOCK_USER,
       totalPages: 1,
@@ -598,6 +703,29 @@ function getMockResponse(config) {
   }
 
   // ---- RANKS & DIFFERENCE ----
+  if (
+    cleanPath.includes("/rank/difference-referral-transactions") ||
+    cleanPath.includes("/rank/difference-overriding-transactions")
+  ) {
+    return {
+      success: true,
+      data: MOCK_TRANSACTIONS,
+      pagination: { total: MOCK_TRANSACTIONS.length, page: 1, limit: 10, totalPages: 1 },
+    };
+  }
+  if (cleanPath.includes("/rank/monthly-bonus") || cleanPath.includes("/rank/achiever-batches")) {
+    return {
+      success: true,
+      data: MOCK_USERS.slice(0, 3),
+    };
+  }
+  if (cleanPath.includes("/rank/all")) {
+    return {
+      success: true,
+      data: MOCK_RANKS,
+      ranks: MOCK_RANKS,
+    };
+  }
   if (cleanPath.includes("/rank")) {
     return {
       success: true,
@@ -612,6 +740,22 @@ function getMockResponse(config) {
   }
 
   // ---- REWARDS ----
+  if (cleanPath.includes("/rewards/user/business")) {
+    return {
+      success: true,
+      data: {
+        totalBusiness: 18500,
+        legs: [
+          { leg: "Leg 1", business: 10000, achieved: true },
+          { leg: "Leg 2", business: 5500, achieved: true },
+          { leg: "Leg 3", business: 3000, achieved: false },
+        ],
+      },
+    };
+  }
+  if (cleanPath.match(/\/rewards\/user\/\d+/)) {
+    return MOCK_REWARDS;
+  }
   if (cleanPath.includes("/rewards") || cleanPath.includes("/reward/")) {
     return {
       success: true,
